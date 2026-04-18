@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圧力計計算アプリ</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  padding: 20px;
+  background: #f5f7fa;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+select, input {
+  width: 260px;
+  padding: 6px;
+  margin-top: 4px;
+}
+
+#resultBox {
+  margin-top: 20px;
+  padding: 15px;
+  width: 320px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+#mainResult {
+  font-size: 22px;
+  font-weight: bold;
+  color: #0047ab;
+}
+
+#coefResult {
+  font-size: 16px;
+  font-weight: bold;
+  color: #d60000;
+  margin-top: 8px;
+}
+
+#formulaBox {
+  margin-top: 20px;
+  padding: 12px;
+  background: #eef3ff;
+  border-radius: 10px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>圧力計計算アプリ</h2>
+
+<label>計算モード</label>
+<select id="mode">
+  <option value="coef">校正係数モード</option>
+  <option value="spec">容量・定格出力モード</option>
+</select>
+
+<label>メーカー</label>
+<select id="maker"></select>
+
+<label>ジャッキ型式・能力</label>
+<select id="size"></select>
+
+<label>受圧面積（cm²）</label>
+<input id="area" type="number">
+
+<div id="coefMode">
+  <label>校正係数（kN/μ）</label>
+  <input id="coef" type="number" step="0.00001" value="0.035">
+</div>
+
+<div id="specMode" style="display:none;">
+  <label>容量（MPa）</label>
+  <select id="capacity">
+    <option value="70" selected>70</option>
+    <option value="50">50</option>
+  </select>
+
+  <label>定格出力（μ）</label>
+  <input id="rated" type="number">
+</div>
+
+<label>ブルドン管表示値（MPa）</label>
+<input id="pressure" type="number" step="1">
+
+<div id="resultBox">
+  <div id="mainResult">荷重：---</div>
+  <div id="coefResult">校正係数：--- kN/μ</div>
+</div>
+
+<div id="formulaBox">
+  式：荷重 = P × A ÷ 10<br>
+  代入：---
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
